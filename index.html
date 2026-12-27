@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Analitza la teva veu i la teva comunicació oral.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>Voice Coach</title>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-mark">VC</div>
+      <div><h1>Voice Coach</h1><p>El teu entrenador de veu executiva</p></div>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow">ANÀLISI DE VEU</span>
+      <h2>Com sona la teva veu?</h2>
+      <p>Enregistra't o selecciona un àudio. L'anàlisi se centra en el timbre, el to, la intensitat, el ritme i la fermesa vocal, no en transcriure el que dius.</p>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button id="tabRecord" class="tab active" type="button">Gravar</button>
+        <button id="tabFile" class="tab" type="button">Pujar àudio</button>
+      </div>
+
+      <div id="recordPane" class="pane">
+        <div class="mic-orb" id="micOrb">🎙️</div>
+        <p id="recordStatus" class="muted">Prem el botó per començar a gravar.</p>
+        <div class="timer" id="timer">00:00</div>
+        <button id="recordBtn" class="primary" type="button">Començar a gravar</button>
+        <audio id="preview" controls hidden></audio>
+      </div>
+
+      <div id="filePane" class="pane" hidden>
+        <label class="file-picker">
+          <span class="file-icon">＋</span>
+          <strong>Selecciona un fitxer d'àudio</strong>
+          <small>WhatsApp, HeyPocket, MP3, M4A, WAV o enregistraments compatibles</small>
+          <input id="fileInput" type="file" accept="audio/*,.opus,.mp3,.m4a,.wav,.webm">
+        </label>
+        <p id="fileName" class="muted">Encara no has seleccionat cap fitxer.</p>
+      </div>
+
+      <button id="analyzeBtn" class="primary analyze" type="button" disabled>Analitzar la meva veu</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="resultSection" class="result" hidden>
+      <div class="result-head"><span class="eyebrow">EL TEU INFORME</span><button id="copyBtn" class="small-btn" type="button">Copiar</button></div>
+      <article id="resultText" class="report"></article>
+    </section>
+
+    <section class="privacy">
+      <strong>Privacitat</strong>
+      <p>L'àudio s'envia al servidor de Voice Coach i a l'API d'OpenAI per fer l'anàlisi. El fitxer temporal s'elimina després del processament. No hi ha historial d'enregistraments en aquesta primera versió.</p>
+    </section>
+    <footer>Voice Coach · Versió inicial</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
